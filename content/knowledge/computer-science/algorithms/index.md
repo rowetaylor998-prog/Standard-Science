@@ -214,7 +214,6 @@ Main content:
 TODO:
 
 - Add BFS and DFS examples.
-- Add Dijkstra's algorithm as a routing example.
 - Add platform examples such as maps, logistics, social networks, and recommendation graphs.
 
 Suggested references:
@@ -227,6 +226,39 @@ Annotation questions:
 - What do nodes and edges represent?
 - What question is the graph helping answer?
 - How would the result change if edge weights changed?
+
+### Mini-lab: Where does the packet go when a link fails?
+
+Four routers, A through D, are connected by bidirectional links. Each number is a link cost, not a hop count.
+
+| Link | Cost |
+| --- | ---: |
+| A–B | 1 |
+| B–D | 2 |
+| A–C | 2 |
+| C–D | 3 |
+| A–D | 9 |
+
+Run Dijkstra from A on paper or in your own program. For each case, report A's next hop toward D and the total path cost.
+
+1. Start with every link up.
+2. Remove B–D and recompute.
+3. Keeping B–D down, also remove C–D and A–D. What should A report now?
+
+<details>
+<summary>Check your results</summary>
+
+| Case | Path | Next hop | Total cost |
+| --- | --- | --- | ---: |
+| All links up | A → B → D | B | 3 |
+| B–D down | A → C → D | C | 5 |
+| All links into D down | Unreachable | None | — |
+
+A → D is one hop, but its cost is 9. The least-cost path need not have the fewest hops.
+
+</details>
+
+This exercise models shortest-path recomputation on a known topology. It does not simulate how routers detect a failure or share updated link state. For the theory, see [MIT 6.006, Lecture 13](https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec13/). For how OSPF computes shortest paths within an area, see [RFC 2328, §16.1](https://www.rfc-editor.org/rfc/rfc2328.html#section-16.1).
 
 ## 9. Optimization And Approximation
 
