@@ -136,3 +136,19 @@ body.archive-paper .notes-drawer, body.archive-paper .selection-note {
   .document-reading-shell .markdown-page { padding-inline: 20px; }
   body.archive-paper .paper h1 { font-size: 34px; }
 }
+
+/* Paper readers only: source texture from the supplied white paper screenshot.
+   Keep books, Markdown documents, and archive indexes on their existing theme. */
+.document-reading-shell:has(.cs-paper-reading),
+body.archive-paper {
+  --reading-paper-color: #f8f8fa;
+  --reading-paper-image: url('/reading/paper-reading-texture.webp');
+  background-color: var(--reading-paper-color);
+  background-image: var(--reading-paper-image);
+  background-repeat: repeat-y;
+  background-position: center top;
+  background-size: max(100%, 1477px) auto;
+}
+html:has(body.archive-paper) { background: #f8f8fa; }
+body.archive-paper .notes-drawer,
+body.archive-paper .selection-note { background-color: var(--reading-paper-color); }
