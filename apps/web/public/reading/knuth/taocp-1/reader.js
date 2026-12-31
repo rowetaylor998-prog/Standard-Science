@@ -83,7 +83,9 @@
         if(!error.isConnected||!panel.open)return
         // Only accept a fragment with the exact digest published by the site.
         $('chapters').innerHTML=body
-        updateNotice(); initLabs(); panel.close(); navigate(target)
+        updateNotice(); initLabs(); panel.close()
+        window.taocpNotes?.mount()
+        navigate(target)
       }catch(err){error.textContent=err.message}
     }
   }
@@ -174,6 +176,7 @@
     }
     current=marker.id.slice(1)
     $('here').textContent='第 '+current+' 页'
+    $('annotate').setAttribute('data-page',current)
     $('compare').textContent='原书 '+current
   }
   function render(){

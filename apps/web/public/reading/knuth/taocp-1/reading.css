@@ -152,3 +152,70 @@ dialog a{text-decoration:underline}
 }
 .formula math[display=block]{math-style:normal}
 @media print{.folio button{display:inline}}
+
+/* Marginalia use the same paper, rules and ink as the chapter. */
+:root{--amber:#f9e6a4;--jade:#c6e9dd;--rose:#f8d2cd}
+#notes{padding:0;width:min(94vw,540px);max-width:96vw;max-height:86vh;max-height:86dvh;line-height:1.65;overscroll-behavior:contain;background:#fffefa;border-color:#ae9d87;box-shadow:0 9px 32px #15130e25}
+#notes .paneltop{position:sticky;z-index:1;top:0;background:#fffefa;border-bottom:1px solid #ccc5b8;padding:8px 20px}
+#notes .paneltop h2{font-size:1.06em;font-weight:600;letter-spacing:.065em;text-align:left}
+#exitNotes{font:26px/1.1 Georgia,serif;width:36px;height:36px}
+#notesView{padding:14px 20px 20px;overflow-wrap:anywhere}
+#notesView p{margin:.38em 0}
+#notesView .hint{color:#626256;font-size:.88em;line-height:1.65}
+#notesView .warning{color:#9a311b}
+#notesView .controls{display:flex;align-items:center;flex-wrap:wrap;gap:5px 16px;margin:.55em 0}
+#notesView button{font-size:1em;min-height:38px}
+#notesView .primary{background:#19395e;color:#fff;padding:.28em 1em;border:1px solid #19395e;border-radius:2px;text-decoration:none}
+#notesView button.primary:hover{background:#274b76}
+#notesView button:disabled{opacity:.58;cursor:default}
+#notesView textarea,#notesView input[type=search],#notesView select{box-sizing:border-box;font-family:inherit;font-size:16px;line-height:1.6;color:#242418;background:#fff;border:1px solid #bcb9b1;padding:8px 10px;max-width:100%;border-radius:2px}
+#notesView textarea,#notesView input[type=search]{width:100%;margin:.55em 0;display:block}
+#notesView input[type=file]{max-width:100%;margin:.7em 0}
+#notesView textarea{resize:vertical;min-height:80px}
+#notesView textarea:focus,#notesView input:focus{outline:2px solid #345885;outline-offset:1px}
+#notesView select{padding:.22em .5em}
+#notesView blockquote{margin:.55em 0;padding:.25em .85em;border-left:4px solid var(--swatch);color:#464331;font-size:.95em;background:#f6f5ef;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;max-height:8.7em;overflow:auto}
+#notesView .paper-note{border-top:1px solid #dcd5c8;padding:.85em 0 .48em;line-height:1.7;text-align:left}
+.paper-note .noteText{white-space:pre-wrap}
+#notesView .paper-note .controls{font-size:.9em;margin:.1em 0;gap:3px 16px}
+.noteDate{float:right;color:#676355;font-size:.85em;margin-top:.25em}
+#notesView .noteLink{font-weight:600;letter-spacing:.03em}
+.palette{padding:0;margin:.4em 0;border:0;display:flex;align-items:center;gap:12px}
+.palette label{cursor:pointer;display:flex;align-items:center;gap:.32em;min-height:38px}
+.palette input{appearance:none;-webkit-appearance:none;display:inline-block;border-radius:50%;background:var(--swatch);border:1px solid #0002;width:21px;height:21px;margin:3px}
+.palette input:checked{box-shadow:0 0 0 2px white,0 0 0 3.5px #213e60}
+[data-ink=amber]{--swatch:var(--amber)}
+[data-ink=jade]{--swatch:var(--jade)}
+[data-ink=rose]{--swatch:var(--rose)}
+mark[data-refs],math[data-refs]{color:inherit;background:var(--swatch);box-shadow:inset 0 -1px 0 #48320928;cursor:pointer}
+mark[data-refs]{font:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.plate[data-refs],figure[data-refs],.eq[data-refs],.tab[data-refs]{box-shadow:-4px 0 0 var(--swatch);cursor:pointer;background:linear-gradient(to right,var(--swatch),transparent 24%)}
+[data-refs]:hover{outline:1px dotted #987335}
+.noteCount{font-size:.78em;letter-spacing:0;flex:none;color:#7f3f20;margin-left:auto;font-weight:400;white-space:nowrap;min-height:32px}
+#annotate.selected{font-weight:600;color:var(--red);text-decoration:underline;text-underline-offset:.3em}
+#noteToast,#pickNote{z-index:4;position:fixed;bottom:calc(61px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;text-align:center;line-height:1.65;background:#fffef6;padding:.45em 1em;border:1px solid #b8ab98;box-shadow:0 3px 12px #0001;font-size:15px}
+#noteToast{pointer-events:none;color:var(--green)}
+#noteToast.warn{color:var(--red)}
+#pickNote button{margin-left:1em;padding:.27em .45em}
+body.picking [data-passage]{cursor:crosshair}
+body.picking [data-passage]:hover{outline:1px dashed #98684b;outline-offset:2px}
+body.picking #dock{visibility:hidden}
+.noteFocus{outline:2px solid #a16334;outline-offset:4px}
+#dock{gap:clamp(12px,3.8vw,25px);max-width:100vw;padding:0 1.15em env(safe-area-inset-bottom);white-space:nowrap;background:#fffefaed;z-index:3}
+#dock>*{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+#annotate,#booknotes{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+@media(max-width:540px){
+ #dock{width:100%;justify-content:space-around;padding-inline:6px;gap:2px;font-size:15px}
+ #dock>*{min-width:44px}
+ #notesView{padding:10px 15px 15px}
+ #notes .paneltop{padding:6px 12px 6px 16px}
+ #notesView .controls{gap:4px 13px}
+ .reader h4:has(.noteCount){gap:.45em}
+ #notes[open]{max-height:89dvh}
+ .tools button{min-height:32px}
+}
+@media(max-width:355px){#dock{font-size:13px}#dock>*{min-width:38px}.palette{gap:7px}}
+@media print{
+ #notes,#pickNote,#noteToast,.noteCount{display:none!important}
+ [data-refs]{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

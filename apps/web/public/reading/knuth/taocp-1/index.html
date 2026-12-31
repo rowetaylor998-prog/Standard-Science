@@ -12,7 +12,7 @@
 <main>
 <nav class="mast" aria-label="阅读导航">
 <div class="trail"><a class="ss" href="/computer-science/library">Standard Science</a><span> → </span><a href="#author">Donald E. Knuth</a><span> → </span><a href="#contents">第 1 卷目录</a></div>
-<div class="tools"><button type="button" id="load" >载入研读稿</button><button type="button" id="compare">对照原书</button><button type="button" id="go">跳页</button></div>
+<div class="tools"><button type="button" id="load" >载入研读稿</button><button type="button" id="compare">对照原书</button><button type="button" id="go">跳页</button><button type="button" id="booknotes" aria-haspopup="dialog">批注</button></div>
 </nav>
 <noscript><p>开启 JavaScript 可按章节阅读及使用交互演算。</p></noscript>
 <div id="contents">
@@ -103,7 +103,13 @@
 <div class="paneltop"><h2 id="heading">阅读选项</h2><button type="button" id="close" aria-label="关闭">×</button></div>
 <div id="inner"></div>
 </dialog>
-<div id="dock" hidden><a href="#contents">目录</a><button id="here" type="button">跳页</button><button type="button" id="original">原书</button><button type="button" id="down">下一节 ›</button></div>
-<script src="reader.js"></script>
+<div id="dock" hidden><a href="#contents">目录</a><button id="here" type="button">跳页</button><button type="button" id="annotate" aria-haspopup="dialog">批注</button><button type="button" id="original">原书</button><button type="button" id="down">下一节 ›</button></div>
+<dialog id="notes" aria-labelledby="notesTitle">
+  <div class="paneltop"><h2 id="notesTitle">批注</h2><button type="button" id="exitNotes" aria-label="关闭批注">×</button></div>
+  <div id="notesView"></div>
+</dialog>
+<div id="pickNote" hidden><span>点选一段文字、公式或图表</span><button id="stopPick" type="button">取消</button></div>
+<div id="noteToast" hidden role="status" aria-live="polite"></div>
+<script src="reader.js"></script><script src="annotations.js"></script>
 </body>
 </html>
