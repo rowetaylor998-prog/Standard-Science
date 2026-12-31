@@ -31,6 +31,18 @@ export type LibraryWork = {
 
 export const computerScienceLibraryWorks: LibraryWork[] = [
   {
+    id: 'knuth-taocp-1-3e-zh',
+    title: 'The Art of Computer Programming, Vol. 1: Fundamental Algorithms · 计算机程序设计艺术（第 1 卷）',
+    authors: ['Donald E. Knuth'],
+    kind: 'Book',
+    collection: 'Algorithms & Theory',
+    subjects: ['Algorithms & Data Structures', 'Mathematical Foundations'],
+    openMode: 'static-html',
+    url: '/reading/knuth/taocp-1/index.html',
+    source: 'Standard Science · TAOCP',
+    note: 'Third edition · Chinese contents with local PDF navigation and optional study notes. 高德纳 · 基本算法'
+  },
+  {
     id: 'clrs-introduction-to-algorithms-4e',
     title: 'Introduction to Algorithms, Fourth Edition',
     authors: ['Thomas H. Cormen', 'Charles E. Leiserson', 'Ronald L. Rivest', 'Clifford Stein'],

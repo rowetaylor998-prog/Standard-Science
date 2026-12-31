@@ -22,6 +22,9 @@ export function ComputerScientistsPage({ onNavigate }: Props) {
                 {scientist.name} {scientist.years ? <span>({scientist.years})</span> : null}
               </h3>
               <p>{scientist.note}</p>
+              {scientist.name === 'Donald Knuth' && (
+                <p><a href="/reading/knuth/taocp-1/index.html#author">The Art of Computer Programming · Vol. 1</a></p>
+              )}
               <p className="cs-scientist-fields">{scientist.fields.join(' · ')}</p>
             </article>
           ))}

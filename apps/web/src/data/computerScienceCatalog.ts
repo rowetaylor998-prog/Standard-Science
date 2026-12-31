@@ -79,6 +79,7 @@ export type CatalogSubject = typeof subjects[number]
 
 // A bibliographic record is stored once; these links are metadata, not copies.
 const workTopics: Record<string, string[]> = {
+  'knuth-taocp-1-3e-zh': ['Algorithm Design & Analysis','Data Structures'],
   'clrs-introduction-to-algorithms-4e': ['Algorithm Design & Analysis','Data Structures','Sorting & Searching','Graph Algorithms','Dynamic Programming','Greedy Algorithms','Randomized & Approximation Algorithms'],
   'nvidia-cuda-cpp-best-practices': ['CUDA','GPU Architecture','Parallel Algorithms'],
   'vaswani-2017-attention-is-all-you-need': ['Transformer','Deep Learning','Machine Learning'],
