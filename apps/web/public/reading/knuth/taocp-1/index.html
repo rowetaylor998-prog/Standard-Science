@@ -8,11 +8,11 @@
 <title>计算机程序设计艺术 · 第 1 卷　基本算法 | Standard Science</title>
 <link rel="stylesheet" href="reading.css">
 </head>
-<body class="catalog" data-digest="79e6392c50144a7d5fe42c1a600f8bb86a795782b56b5633e84d6bf57afaa4f3">
+<body class="catalog" data-digest="6ef71ff0b476f7a37f7a9999205e08b232a8a228b7e9481572ec4c7784c85915" data-pages="1–630">
 <main>
 <nav class="mast" aria-label="阅读导航">
 <div class="trail"><a class="ss" href="/computer-science/library">Standard Science</a><span> → </span><a href="#author">Donald E. Knuth</a><span> → </span><a href="#contents">第 1 卷目录</a></div>
-<div class="tools"><button type="button" id="load" >载入研读稿</button><button type="button" id="compare">对照原书</button><button type="button" id="go">跳页</button><button type="button" id="booknotes" aria-haspopup="dialog">批注</button></div>
+<div class="tools"><button type="button" id="load" >载入研读稿</button><button type="button" id="compare">对照原书</button><button type="button" id="go">查找与跳页</button><button type="button" id="booknotes" aria-haspopup="dialog">批注</button></div>
 </nav>
 <noscript><p>开启 JavaScript 可按章节阅读及使用交互演算。</p></noscript>
 <div id="contents">
@@ -24,66 +24,68 @@
 <p class="credit"><a href="#author">Donald E. Knuth</a>　著<span>　·　</span>第三版</p>
 </header>
 <div class="notice" id="edition">目录按中译本印刷页码编排。选择本地 PDF 可打开原书。</div>
+<div id="progress" hidden><a id="resume" href="#contents"></a></div>
+<nav id="guide-tools" aria-label="研读导览" hidden></nav>
 <nav aria-label="全卷目录" id="toc">
 <a class="row l1 study" href="#preface" data-page="VI"><span>前言</span><i></i><span>VI–XI</span></a>
-<h3><a class="study" href="#algorithm" data-page="1"><span>第一章</span>基本概念</a></h3>
+<h3><a class="study" href="#algorithm" data-page="1"><span>第1章</span>基本概念</a></h3>
 <a class="row l1 study" href="#algorithm" data-page="1"><span><b>1.1</b>　算法</span><i></i><span>1</span></a>
 <a class="row l1 study" href="#math" data-page="9"><span><b>1.2</b>　数学准备</span><i></i><span>9</span></a>
 <a class="row l2 study" href="#induction" data-page="9"><span><b>1.2.1</b>　数学归纳法</span><i></i><span>9</span></a>
 <a class="row l2 study" href="#numbers" data-page="19"><span><b>1.2.2</b>　数，幂和对数</span><i></i><span>19</span></a>
-<a class="row l2" href="#pdf-24" data-page="24"><span><b>1.2.3</b>　和与积</span><i></i><span>24</span></a>
-<a class="row l2" href="#pdf-35" data-page="35"><span><b>1.2.4</b>　整数函数和初等数论</span><i></i><span>35</span></a>
-<a class="row l2" href="#pdf-41" data-page="41"><span><b>1.2.5</b>　排列和阶乘</span><i></i><span>41</span></a>
-<a class="row l2" href="#pdf-48" data-page="48"><span><b>1.2.6</b>　二项式系数</span><i></i><span>48</span></a>
-<a class="row l2" href="#pdf-72" data-page="72"><span><b>1.2.7</b>　调和数</span><i></i><span>72</span></a>
-<a class="row l2" href="#pdf-76" data-page="76"><span><b>1.2.8</b>　斐波那契数</span><i></i><span>76</span></a>
-<a class="row l2" href="#pdf-83" data-page="83"><span><b>1.2.9</b>　生成函数</span><i></i><span>83</span></a>
-<a class="row l2" href="#pdf-93" data-page="93"><span><b>1.2.10</b>　一个算法的分析</span><i></i><span>93</span></a>
-<a class="row l2" href="#pdf-102" data-page="102"><span><b>1.2.11</b>　渐近表示</span><i></i><span>102</span></a>
-<a class="row l3" href="#pdf-103" data-page="103"><span><b>1.2.11.1</b>　O 符号</span><i></i><span>103</span></a>
-<a class="row l3" href="#pdf-107" data-page="107"><span><b>1.2.11.2</b>　欧拉求和公式</span><i></i><span>107</span></a>
-<a class="row l3" href="#pdf-112" data-page="112"><span><b>1.2.11.3</b>　一些近似计算</span><i></i><span>112</span></a>
-<a class="row l1" href="#pdf-120" data-page="120"><span><b>1.3</b>　MIX</span><i></i><span>120</span></a>
-<a class="row l2" href="#pdf-120" data-page="120"><span><b>1.3.1</b>　MIX 的描述</span><i></i><span>120</span></a>
-<a class="row l2" href="#pdf-140" data-page="140"><span><b>1.3.2</b>　MIX 汇编语言</span><i></i><span>140</span></a>
-<a class="row l2" href="#pdf-157" data-page="157"><span><b>1.3.3</b>　对排列的应用</span><i></i><span>157</span></a>
-<a class="row l1" href="#pdf-178" data-page="178"><span><b>1.4</b>　某些基本程序设计技术</span><i></i><span>178</span></a>
-<a class="row l2" href="#pdf-178" data-page="178"><span><b>1.4.1</b>　子程序</span><i></i><span>178</span></a>
-<a class="row l2" href="#pdf-185" data-page="185"><span><b>1.4.2</b>　共行程序</span><i></i><span>185</span></a>
-<a class="row l2" href="#pdf-191" data-page="191"><span><b>1.4.3</b>　解释性程序</span><i></i><span>191</span></a>
-<a class="row l3" href="#pdf-193" data-page="193"><span><b>1.4.3.1</b>　一个 MIX 模拟程序</span><i></i><span>193</span></a>
-<a class="row l3" href="#pdf-203" data-page="203"><span><b>1.4.3.2</b>　跟踪程序</span><i></i><span>203</span></a>
-<a class="row l2" href="#pdf-206" data-page="206"><span><b>1.4.4</b>　输入和输出</span><i></i><span>206</span></a>
-<a class="row l2" href="#pdf-219" data-page="219"><span><b>1.4.5</b>　历史和文献</span><i></i><span>219</span></a>
-<h3><a class="original" href="#pdf-222" data-page="222"><span>第二章</span>信息结构</a></h3>
-<a class="row l1" href="#pdf-222" data-page="222"><span><b>2.1</b>　引论</span><i></i><span>222</span></a>
-<a class="row l1" href="#pdf-227" data-page="227"><span><b>2.2</b>　线性表</span><i></i><span>227</span></a>
-<a class="row l2" href="#pdf-227" data-page="227"><span><b>2.2.1</b>　栈、队列和双端队列</span><i></i><span>227</span></a>
-<a class="row l2" href="#pdf-232" data-page="232"><span><b>2.2.2</b>　顺序分配</span><i></i><span>232</span></a>
-<a class="row l2" href="#pdf-241" data-page="241"><span><b>2.2.3</b>　链接分配</span><i></i><span>241</span></a>
-<a class="row l2" href="#pdf-258" data-page="258"><span><b>2.2.4</b>　循环表</span><i></i><span>258</span></a>
-<a class="row l2" href="#pdf-265" data-page="265"><span><b>2.2.5</b>　双重链接表</span><i></i><span>265</span></a>
-<a class="row l2" href="#pdf-284" data-page="284"><span><b>2.2.6</b>　数组和正交表</span><i></i><span>284</span></a>
-<a class="row l1" href="#pdf-293" data-page="293"><span><b>2.3</b>　树</span><i></i><span>293</span></a>
-<a class="row l2" href="#pdf-302" data-page="302"><span><b>2.3.1</b>　遍历二叉树</span><i></i><span>302</span></a>
-<a class="row l2" href="#pdf-316" data-page="316"><span><b>2.3.2</b>　树的二叉树表示</span><i></i><span>316</span></a>
-<a class="row l2" href="#pdf-331" data-page="331"><span><b>2.3.3</b>　树的其他表示</span><i></i><span>331</span></a>
-<a class="row l2" href="#pdf-343" data-page="343"><span><b>2.3.4</b>　树的基本数学性质</span><i></i><span>343</span></a>
-<a class="row l3" href="#pdf-343" data-page="343"><span><b>2.3.4.1</b>　自由树</span><i></i><span>343</span></a>
-<a class="row l3" href="#pdf-351" data-page="351"><span><b>2.3.4.2</b>　有向树</span><i></i><span>351</span></a>
-<a class="row l3" href="#pdf-360" data-page="360"><span><b>2.3.4.3</b>　“无穷性引理”</span><i></i><span>360</span></a>
-<a class="row l3" href="#pdf-364" data-page="364"><span><b>2.3.4.4</b>　树的枚举</span><i></i><span>364</span></a>
-<a class="row l3" href="#pdf-376" data-page="376"><span><b>2.3.4.5</b>　通路长度</span><i></i><span>376</span></a>
-<a class="row l3" href="#pdf-382" data-page="382"><span><b>2.3.4.6</b>　历史和文献</span><i></i><span>382</span></a>
-<a class="row l2" href="#pdf-384" data-page="384"><span><b>2.3.5</b>　列表和废料收集</span><i></i><span>384</span></a>
-<a class="row l1" href="#pdf-399" data-page="399"><span><b>2.4</b>　多重链接结构</span><i></i><span>399</span></a>
-<a class="row l1" href="#pdf-409" data-page="409"><span><b>2.5</b>　动态存储分配</span><i></i><span>409</span></a>
-<a class="row l1" href="#pdf-429" data-page="429"><span><b>2.6</b>　历史和文献</span><i></i><span>429</span></a>
+<a class="row l2 study" href="#sec-1-2-3" data-page="24"><span><b>1.2.3</b>　和与积</span><i></i><span>24</span></a>
+<a class="row l2 study" href="#sec-1-2-4" data-page="35"><span><b>1.2.4</b>　整数函数和初等数论</span><i></i><span>35</span></a>
+<a class="row l2 study" href="#sec-1-2-5" data-page="41"><span><b>1.2.5</b>　排列和阶乘</span><i></i><span>41</span></a>
+<a class="row l2 study" href="#sec-1-2-6" data-page="48"><span><b>1.2.6</b>　二项式系数</span><i></i><span>48</span></a>
+<a class="row l2 study" href="#sec-1-2-7" data-page="72"><span><b>1.2.7</b>　调和数</span><i></i><span>72</span></a>
+<a class="row l2 study" href="#sec-1-2-8" data-page="76"><span><b>1.2.8</b>　斐波那契数</span><i></i><span>76</span></a>
+<a class="row l2 study" href="#sec-1-2-9" data-page="83"><span><b>1.2.9</b>　生成函数</span><i></i><span>83</span></a>
+<a class="row l2 study" href="#sec-1-2-10" data-page="93"><span><b>1.2.10</b>　一个算法的分析</span><i></i><span>93</span></a>
+<a class="row l2 study" href="#sec-1-2-11" data-page="102"><span><b>1.2.11</b>　渐近表示</span><i></i><span>102</span></a>
+<a class="row l3 study" href="#sec-1-2-11-1" data-page="103"><span><b>1.2.11.1</b>　O 符号</span><i></i><span>103</span></a>
+<a class="row l3 study" href="#sec-1-2-11-2" data-page="107"><span><b>1.2.11.2</b>　欧拉求和公式</span><i></i><span>107</span></a>
+<a class="row l3 study" href="#sec-1-2-11-3" data-page="112"><span><b>1.2.11.3</b>　一些近似计算</span><i></i><span>112</span></a>
+<a class="row l1 study" href="#sec-1-3-1" data-page="120"><span><b>1.3</b>　MIX</span><i></i><span>120</span></a>
+<a class="row l2 study" href="#sec-1-3-1" data-page="120"><span><b>1.3.1</b>　MIX 的描述</span><i></i><span>120</span></a>
+<a class="row l2 study" href="#sec-1-3-2" data-page="140"><span><b>1.3.2</b>　MIX 汇编语言</span><i></i><span>140</span></a>
+<a class="row l2 study" href="#sec-1-3-3" data-page="157"><span><b>1.3.3</b>　对排列的应用</span><i></i><span>157</span></a>
+<a class="row l1 study" href="#sec-1-4-1" data-page="178"><span><b>1.4</b>　某些基本程序设计技术</span><i></i><span>178</span></a>
+<a class="row l2 study" href="#sec-1-4-1" data-page="178"><span><b>1.4.1</b>　子程序</span><i></i><span>178</span></a>
+<a class="row l2 study" href="#sec-1-4-2" data-page="185"><span><b>1.4.2</b>　共行程序</span><i></i><span>185</span></a>
+<a class="row l2 study" href="#sec-1-4-3" data-page="191"><span><b>1.4.3</b>　解释性程序</span><i></i><span>191</span></a>
+<a class="row l3 study" href="#sec-1-4-3-1" data-page="193"><span><b>1.4.3.1</b>　一个 MIX 模拟程序</span><i></i><span>193</span></a>
+<a class="row l3 study" href="#sec-1-4-3-2" data-page="203"><span><b>1.4.3.2</b>　跟踪程序</span><i></i><span>203</span></a>
+<a class="row l2 study" href="#sec-1-4-4" data-page="206"><span><b>1.4.4</b>　输入和输出</span><i></i><span>206</span></a>
+<a class="row l2 study" href="#sec-1-4-5" data-page="219"><span><b>1.4.5</b>　历史和文献</span><i></i><span>219</span></a>
+<h3><a class="study" href="#sec-2-1" data-page="222"><span>第2章</span>信息结构</a></h3>
+<a class="row l1 study" href="#sec-2-1" data-page="222"><span><b>2.1</b>　引论</span><i></i><span>222</span></a>
+<a class="row l1 study" href="#sec-2-2-1" data-page="227"><span><b>2.2</b>　线性表</span><i></i><span>227</span></a>
+<a class="row l2 study" href="#sec-2-2-1" data-page="227"><span><b>2.2.1</b>　栈、队列和双端队列</span><i></i><span>227</span></a>
+<a class="row l2 study" href="#sec-2-2-2" data-page="232"><span><b>2.2.2</b>　顺序分配</span><i></i><span>232</span></a>
+<a class="row l2 study" href="#sec-2-2-3" data-page="241"><span><b>2.2.3</b>　链接分配</span><i></i><span>241</span></a>
+<a class="row l2 study" href="#sec-2-2-4" data-page="258"><span><b>2.2.4</b>　循环表</span><i></i><span>258</span></a>
+<a class="row l2 study" href="#sec-2-2-5" data-page="265"><span><b>2.2.5</b>　双重链接表</span><i></i><span>265</span></a>
+<a class="row l2 study" href="#sec-2-2-6" data-page="284"><span><b>2.2.6</b>　数组和正交表</span><i></i><span>284</span></a>
+<a class="row l1 study" href="#sec-2-3" data-page="293"><span><b>2.3</b>　树</span><i></i><span>293</span></a>
+<a class="row l2 study" href="#sec-2-3-1" data-page="302"><span><b>2.3.1</b>　遍历二叉树</span><i></i><span>302</span></a>
+<a class="row l2 study" href="#sec-2-3-2" data-page="316"><span><b>2.3.2</b>　树的二叉树表示</span><i></i><span>316</span></a>
+<a class="row l2 study" href="#sec-2-3-3" data-page="331"><span><b>2.3.3</b>　树的其他表示</span><i></i><span>331</span></a>
+<a class="row l2 study" href="#sec-2-3-4-1" data-page="343"><span><b>2.3.4</b>　树的基本数学性质</span><i></i><span>343</span></a>
+<a class="row l3 study" href="#sec-2-3-4-1" data-page="343"><span><b>2.3.4.1</b>　自由树</span><i></i><span>343</span></a>
+<a class="row l3 study" href="#sec-2-3-4-2" data-page="351"><span><b>2.3.4.2</b>　有向树</span><i></i><span>351</span></a>
+<a class="row l3 study" href="#sec-2-3-4-3" data-page="360"><span><b>2.3.4.3</b>　“无穷性引理”</span><i></i><span>360</span></a>
+<a class="row l3 study" href="#sec-2-3-4-4" data-page="364"><span><b>2.3.4.4</b>　树的枚举</span><i></i><span>364</span></a>
+<a class="row l3 study" href="#sec-2-3-4-5" data-page="376"><span><b>2.3.4.5</b>　通路长度</span><i></i><span>376</span></a>
+<a class="row l3 study" href="#sec-2-3-4-6" data-page="382"><span><b>2.3.4.6</b>　历史和文献</span><i></i><span>382</span></a>
+<a class="row l2 study" href="#sec-2-3-5" data-page="384"><span><b>2.3.5</b>　列表和废料收集</span><i></i><span>384</span></a>
+<a class="row l1 study" href="#sec-2-4" data-page="399"><span><b>2.4</b>　多重链接结构</span><i></i><span>399</span></a>
+<a class="row l1 study" href="#sec-2-5" data-page="409"><span><b>2.5</b>　动态存储分配</span><i></i><span>409</span></a>
+<a class="row l1 study" href="#sec-2-6" data-page="429"><span><b>2.6</b>　历史和文献</span><i></i><span>429</span></a>
 <div class="backmatter">
-<a class="row l1" href="#pdf-436" data-page="436"><span>习题答案</span><i></i><span>436</span></a>
-<a class="row l1" href="#pdf-588" data-page="588"><span><b>附录 A</b>　数值数量表</span><i></i><span>588</span></a>
-<a class="row l1" href="#pdf-592" data-page="592"><span><b>附录 B</b>　记号索引</span><i></i><span>592</span></a>
-<a class="row l1" href="#pdf-596" data-page="596"><span>索引与词汇表</span><i></i><span>596</span></a>
+<a class="row l1 study" href="#answers-436" data-page="436"><span>习题答案</span><i></i><span>436</span></a>
+<a class="row l1 study" href="#appendix-a" data-page="588"><span><b>附录 A</b>　数值数量表</span><i></i><span>588</span></a>
+<a class="row l1 study" href="#appendix-b" data-page="592"><span><b>附录 B</b>　记号索引</span><i></i><span>592</span></a>
+<a class="row l1 study" href="#lexicon-596" data-page="596"><span>索引与词汇表</span><i></i><span>596</span></a>
 </div>
 </nav>
 <footer class="colophon"><a href="#author">作者与版本</a><a href="#contents">返回卷首 ↑</a></footer>
@@ -110,6 +112,6 @@
 </dialog>
 <div id="pickNote" hidden><span>点选一段文字、公式或图表</span><button id="stopPick" type="button">取消</button></div>
 <div id="noteToast" hidden role="status" aria-live="polite"></div>
-<script src="reader.js"></script><script src="annotations.js"></script>
+<script src="workbench.js"></script><script src="reader.js"></script><script src="annotations.js"></script>
 </body>
 </html>

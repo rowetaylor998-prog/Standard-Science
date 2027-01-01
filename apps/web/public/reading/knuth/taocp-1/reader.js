@@ -2,13 +2,33 @@
   'use strict'
   const $ = id => document.getElementById(id)
   const front = ['VI', 'VII', 'VIII', 'IX', 'X', 'XI']
-  const pages = [...front, ...Array.from({length:19},(_,i)=>String(i+1))]
+  const coverage = document.body.dataset?.pages || '1–19'
+  const pages = [...front,...coverage.split(',').flatMap(span=>{
+    const [a,b=a]=span.split('–').map(Number)
+    return Array.from({length:b-a+1},(_,i)=>String(a+i))
+  })]
+  window.studyPages=pages
   const hasGuide = () => !!$('preface')
   const panel = $('panel'), inner = $('inner')
   let pdfFile = '', current = 'VI', target = 'preface'
-  const inBook = p => front.includes(p) || (/^[1-9]\d{0,2}$/.test(p) && +p <= 631)
+  const inBook = p => front.includes(p) || (/^[1-9]\d{0,2}$/.test(p) && +p <= 630)
   const physical = p => front.includes(p) ? 9+front.indexOf(p) : Number(p)+23
   const local = document.body.classList.contains('standalone')
+  const placeKey = 'standard_science_taocp-1-3e-zh_position_v1'
+  let last=''
+  try{last=window.localStorage.getItem(placeKey)||''}catch{}
+  function remember(p){
+    if(last===p)return
+    last=p
+    try{window.localStorage.setItem(placeKey,p)}catch{}
+  }
+  function resume(){
+    $('progress').hidden=!hasGuide()||!pages.includes(last)
+    if($('progress').hidden)return
+    const heading=$('p'+last)?.querySelector('a')
+    $('resume').href='#p'+last
+    $('resume').textContent='续读第 '+last+' 页　'+(heading?heading.textContent:'')+' ›'
+  }
   if(local){
     const ss = document.querySelector('.ss')
     ss.href = '#contents'
@@ -16,7 +36,7 @@
   }
   function updateNotice(){
     $('edition').textContent = hasGuide()
-      ? '研读稿 · 前言与正文第 1–19 页。其余条目可对照本地 PDF。'
+      ? (coverage==='1–630'?'原创研读稿 · 前言 VI–XI 与第 1–630 页。按中译本页码对照，题解和索引由本稿自编。':'原创研读稿 · 前言与第 '+coverage.replaceAll(',', '、')+' 页。其余可对照本地原书。')
       : '按中译本印刷页码编排。载入研读稿，或选择本地 PDF 阅读。'
     $('load').hidden = hasGuide()
   }
@@ -74,7 +94,7 @@
       const error=$('err')
       try{
         if(!window.crypto?.subtle) throw Error('当前连接无法校验文件。请直接在浏览器打开配套 HTML。')
-        if(file.size>6000000) throw Error('请选择本卷配套的 HTML 研读稿。')
+        if(file.size>18000000) throw Error('请选择本卷配套的 HTML 研读稿。')
         const body=(await file.text()).split('<!--guide:start-->')[1]?.split('<!--guide:end-->')[0]
         if(!body) throw Error('没有找到配套研读稿。')
         const sum=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(body))
@@ -85,6 +105,7 @@
         $('chapters').innerHTML=body
         updateNotice(); initLabs(); panel.close()
         window.taocpNotes?.mount()
+        window.mountExperiments?.()
         navigate(target)
       }catch(err){error.textContent=err.message}
     }
@@ -93,21 +114,111 @@
     if(location.hash==='#'+id) render()
     else location.hash=id
   }
+  let searchIndex
+  const normalize=s=>s.toLocaleLowerCase().replace(/\s+/g,' ').trim()
+  // Keep the visual math and its TeX alternative from appearing twice
+  // in a search excerpt. The alternative stays available for exact searches.
+  function excerpt(el,row){
+    if(el.nodeType===3)return el.data
+    if(el.nodeType!==1)return ''
+    if(el.localName==='annotation'){
+      row.tex+=' '+el.textContent
+      return ''
+    }
+    const pieces=Array.from(el.childNodes,node=>excerpt(node,row))
+    if(el.localName==='msup')return pieces[0]+'^('+pieces[1]+')'
+    if(el.localName==='msub')return pieces[0]+'_('+pieces[1]+')'
+    if(el.localName==='msubsup')return pieces[0]+'_('+pieces[1]+')^('+pieces[2]+')'
+    if(el.localName==='msqrt')return '√('+pieces.join('')+')'
+    if(el.localName==='mfrac'){
+      return el.getAttribute('linethickness')==='0'?'C('+pieces.join(',')+')':'('+pieces.join(')/(')+')'
+    }
+    return pieces.join(/^(tr|tbody|thead|table|details|mtr|mtable)$/.test(el.localName)?' ':'')
+  }
+  function getIndex(){
+    if(searchIndex)return searchIndex
+    const rows=[]
+    for(const article of $('chapters').querySelectorAll('article')){
+      const section=article.querySelector('h2')?.textContent||''
+      let row=null
+      for(const el of article.children){
+        if(el.classList.contains('folio')){
+          row={page:el.id.slice(1),title:el.querySelector('a').textContent,section,text:'',tex:''}
+          rows.push(row)
+        }else if(row&&!el.matches('nav,.pairlink')){
+          if(el.matches('figure')){
+            row.text+=' '+(el.dataset.label||'')+' '+(el.querySelector('figcaption')?.textContent||'')
+          }else row.text+=' '+excerpt(el,row)
+        }
+      }
+    }
+    for(const r of rows){
+      r.text=r.text.replace(/\s+/g,' ').trim()
+      r.normal=normalize(r.section+' '+r.title+' '+r.text+' '+r.tex)
+      delete r.tex
+    }
+    return searchIndex=rows
+  }
   function jump(){
-    show('按印刷页码跳转',
-      '<p>'+(hasGuide()?'研读稿':'本卷研读范围')+'</p><div class="pages">'+
-      pages.map(p=>'<a href="#p'+p+'">'+p+'</a>').join('')+'</div>'+
-      '<form id="jumpForm"><label>正文 <input aria-label="正文页码" type="number" min="1" max="631" required value="'+(front.includes(current)?1:current)+'" id="number"> 页</label><button class="action" type="submit">前往</button></form><p>超出研读范围时，可选择本地 PDF 对照。</p>')
-    $('jumpForm').onsubmit = e=>{
+    show('查找与跳页',
+      '<form id="jumpForm"><label>印刷页 <input aria-label="印刷页码" type="number" min="1" max="630" required value="'+(front.includes(current)?1:current)+'" id="number"> 页</label><button class="action" type="submit">前往</button></form>'+
+      '<div class="nearby"><button id="prevPage">‹ 上一页</button><button id="nextPage">下一页 ›</button></div>'+
+      '<div id="navigator"><div class="pagerhead"><button id="earlier">‹ 上一组</button><span id="pgspan"></span><button id="later">下一组 ›</button></div><div id="pagegrid" class="pages"></div></div>'+
+      (hasGuide()?'<label class="searchfield">卷内查找<input id="searchbook" type="search" placeholder="例如　斐波那契、MIX、二叉树" autocomplete="off"></label><div id="searchresults"></div>':'<p>载入配套研读稿后可使用全文检索。</p>'))
+    let group=Math.floor(Math.max(0,pages.indexOf(current))/30)
+    const pageIndex=pages.indexOf(current)
+    for(const [id,i] of [['prevPage',pageIndex-1],['nextPage',pageIndex+1]]){
+      $(id).disabled=i<0||i>=pages.length
+      $(id).onclick=()=>{if(pages[i]){panel.close();goPage(pages[i])}}
+    }
+    function grid(){
+      const slice=pages.slice(30*group,30*group+30)
+      $('pgspan').textContent=slice[0]+' – '+slice.at(-1)
+      $('earlier').disabled=!group
+      $('later').disabled=(group+1)*30>=pages.length
+      $('pagegrid').innerHTML=slice.map(p=>'<a href="#p'+p+'"'+(current===p?' aria-current="page"':'')+'>'+p+'</a>').join('')
+      inner.querySelectorAll('.pages a').forEach(a=>a.onclick=e=>{
+        e.preventDefault();panel.close();goPage(a.textContent)
+      })
+    }
+    $('earlier').onclick=()=>{group--;grid()}
+    $('later').onclick=()=>{group++;grid()}
+    grid()
+    $('jumpForm').onsubmit=e=>{
       e.preventDefault()
       const p=String(+$('number').value)
       panel.close()
-      if(pages.includes(p)) goPage(p)
-      else compare(p)
+      pages.includes(p)?goPage(p):compare(p)
     }
-    inner.querySelectorAll('.pages a').forEach(a=>a.onclick=e=>{
-      e.preventDefault();panel.close();goPage(a.textContent)
-    })
+    if(!hasGuide())return
+    const field=$('searchbook'),results=$('searchresults')
+    field.oninput=()=>{
+      const words=normalize(field.value).split(' ').filter(Boolean)
+      results.replaceChildren()
+      $('navigator').hidden=!!words.length
+      if(!words.length)return
+      const matches=getIndex().filter(r=>words.every(word=>r.normal.includes(word)))
+      const count=document.createElement('p')
+      count.textContent='找到 '+matches.length+' 页'
+      results.appendChild(count)
+      for(const row of matches){
+        const a=document.createElement('a'), snippet=document.createElement('small')
+        a.href='#p'+row.page
+        a.textContent='〔'+row.page+'〕 '+row.title
+        const pos=Math.max(0,normalize(row.text).indexOf(words[0])-19)
+        const clip=(pos?'…':'')+row.text.slice(pos,pos+82)+(row.text.length>pos+82?'…':'')
+        const hit=normalize(clip).indexOf(words[0])
+        if(hit<0)snippet.textContent=clip
+        else{
+          const term=document.createElement('mark')
+          term.textContent=clip.slice(hit,hit+words[0].length)
+          snippet.append(clip.slice(0,hit),term,clip.slice(hit+words[0].length))
+        }
+        a.appendChild(snippet)
+        a.onclick=e=>{e.preventDefault();panel.close();goPage(row.page)}
+        results.appendChild(a)
+      }
+    }
   }
   function goPage(p){
     if(hasGuide())navigate('p'+p)
@@ -175,6 +286,7 @@
       marker=chosen||marks[marks.length-1]
     }
     current=marker.id.slice(1)
+    remember(current)
     $('here').textContent='第 '+current+' 页'
     $('annotate').setAttribute('data-page',current)
     $('compare').textContent='原书 '+current
@@ -186,17 +298,23 @@
     active=anchor.closest('.reader,#contents')
     for(const section of document.querySelectorAll('.reader,#contents'))section.hidden=section!==active
     const home=active.id==='contents'
+    if(home)resume()
     document.body.classList.toggle('reading',!home)
     const reading=active.matches('article')
     marks=Array.from(active.querySelectorAll('.folio'))
     $('dock').hidden=!reading
-    $('down').textContent=active.id==='math'?'回目录 ›':'下一节 ›'
-    $('down').onclick=()=>navigate(({preface:'algorithm',algorithm:'math',math:'contents'})[active.id])
+    const next=reading?active.querySelector('.foot a:last-child')?.getAttribute?.('href')?.slice(1):''
+    $('down').textContent=next&&next!=='contents'?'下一节 ›':'回目录 ›'
+    $('down').onclick=()=>navigate(next||'contents')
     $('compare').textContent='对照原书'
     if(!reading) current='VI'
     document.title=(home?'目录':active.id==='preface'?'前言':active.querySelector('h2').textContent)+' · 计算机程序设计艺术 · 第 1 卷'
     if(active===anchor) window.scrollTo(0,0)
-    else anchor.scrollIntoView({block:'start'})
+    else {
+      const closed=anchor.closest?.('details')
+      if(closed?.tagName==='DETAILS')closed.open=true
+      anchor.scrollIntoView({block:'start'})
+    }
     updatePage()
     if(id.startsWith('pdf-')) compare(id.slice(4))
     else if(!hasGuide() && anchor.id!==id){

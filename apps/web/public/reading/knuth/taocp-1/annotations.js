@@ -9,7 +9,9 @@
   const book = 'taocp-1-3e-zh'
   const key = 'standard_science_' + book + '_annotations_v1'
   const inks = {amber:'黄', jade:'青', rose:'粉'}
-  const pages = ['VI','VII','VIII','IX','X','XI',...Array.from({length:19},(_,i)=>String(i+1))]
+  const pages = window.studyPages
+  const valid = ['VI','VII','VIII','IX','X','XI',...Array.from({length:630},(_,i)=>String(i+1))]
+  const perArticle = new Map()
   const entries = new Map()
   const atPage = p => byId('p'+p)
   const reading = () => !byId('dock').hidden && !!atPage('VI')
@@ -54,13 +56,13 @@
     const ids=new Set()
     return obj.notes.map(n=>{
       if(!n || !asString(n.id,80) || !/^[a-zA-Z0-9_-]+$/.test(n.id) || ids.has(n.id) ||
-          !pages.includes(n.page) || !colors.includes(n.color) || !asString(n.text,5000) ||
+          !valid.includes(n.page) || !colors.includes(n.color) || !asString(n.text,5000) ||
           !Number.isSafeInteger(n.time) || n.time<0 || n.time>8640000000000000 ||
           !Array.isArray(n.parts) || n.parts.length>maxParts || (!n.parts.length && !n.text.trim()))
         throw Error('有一条批注无法识别。原记录已保留。')
       ids.add(n.id)
       const parts=n.parts.map(s=>{
-        if(!s || !asString(s.key,25) || !/^[IVX0-9]+-[0-9]{1,4}$/.test(s.key) || !pages.includes(s.key.split('-')[0]) ||
+        if(!s || !asString(s.key,25) || !/^[IVX0-9]+-[0-9]{1,4}$/.test(s.key) || !valid.includes(s.key.split('-')[0]) ||
             !Number.isSafeInteger(s.start) || s.start<0 || s.start>1000000 ||
             !asString(s.quote,maxSelection) || !s.quote.length)
           throw Error('批注定位信息无效。原记录已保留。')
@@ -120,14 +122,15 @@
 
   // Each stable content block has a key independent of line wrapping or font size.
   function mount(){
-    entries.clear()
+    entries.clear();perArticle.clear()
     for(const article of articles.querySelectorAll('article')){
       let page='', index=0
+      const blocks=[];perArticle.set(article,blocks)
       function add(el){
         if(!page || !el) return
         const key=page+'-'+(++index)
         el.dataset.passage=key
-        entries.set(key,{el,page,key})
+        const block={el,page,key};entries.set(key,block);blocks.push(block)
       }
       for(const el of article.children){
         if(el.matches('.folio')){page=el.id.slice(1);index=0}
@@ -171,8 +174,9 @@
     const range=sel.getRangeAt(0)
     if(!articles.contains(range.startContainer)||!articles.contains(range.endContainer))return null
     const parts=[]
-    for(const block of entries.values()){
-      if(block.el.closest('article').hidden||!range.intersectsNode(block.el))continue
+    const article=range.startContainer.parentElement?.closest('article')||range.startContainer.closest?.('article')
+    for(const block of perArticle.get(article)||[]){
+      if(!range.intersectsNode(block.el))continue
       const detail=block.el.closest('details')
       if(detail && !detail.open && !block.el.matches('summary'))continue
       const {units,text}=tokens(block)
@@ -215,9 +219,21 @@
       if(!block)continue
       block.el.normalize()
       const {units,text}=tokens(block)
-      // If content changes, never silently attach a quote to unrelated text.
-      const hits=list.filter(({part:p})=>text.slice(p.start,p.start+p.quote.length)===p.quote)
-        .map(({part:p,n})=>({from:p.start,to:p.start+p.quote.length,n}))
+      // A correction before the selected text can change its offset. Only
+      // recover an exact, unique match within the same block on the same page.
+      const hits=[]
+      for(const {part:p,n} of list){
+        let from=p.start, length=p.quote.length
+        if(text.slice(from,from+length)!==p.quote){
+          from=text.indexOf(p.quote)
+          if(from<0||text.indexOf(p.quote,from+1)!==-1){
+            const trimNumber=s=>s.replace(/^公式 \(\d+\)　/,'')
+            if(!block.el.matches('.eq')||!p.quote.startsWith('公式 ')||trimNumber(text)!==trimNumber(p.quote))continue
+            from=0;length=text.length
+          }
+        }
+        hits.push({from,to:from+length,n})
+      }
       for(const unit of units){
         const inside=hits.filter(h=>h.from<unit.to && h.to>unit.from)
         if(!inside.length) continue
@@ -235,10 +251,11 @@
         unit.el.replaceWith(frag)
       }
     }
-    for(const p of pages){
+    const pageCounts=new Map()
+    for(const n of notes)pageCounts.set(n.page,(pageCounts.get(n.page)||0)+1)
+    for(const [p,count] of pageCounts){
       const el=atPage(p)
       if(!el) continue
-      const count=notes.filter(n=>n.page===p).length
       if(count){
         const b=action(count+' 条批注',()=>listView(p),'noteCount')
         b.setAttribute('aria-label',label(p)+'，'+count+' 条批注')
@@ -271,6 +288,10 @@
     }
   }
   function jump(n){
+    if(!atPage(n.page)&&atPage('VI')){
+      show('版本提示',hint('本版未收录这一页，笔记已保留。请换用更新的研读稿。'),group(action('返回批注',()=>listView())))
+      return
+    }
     if(!atPage(n.page)){
       show('载入研读稿',hint('请先载入本卷研读稿，再从批注返回文中。'),
         group(action('载入研读稿',()=>{box.close();byId('load').click()},'primary'),action('返回批注',()=>listView())))
